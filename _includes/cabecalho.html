@@ -3,13 +3,20 @@
 <header class="topo">
   <div class="container topo__barra">
     <a class="topo__logo" href="{{ '/' | relative_url }}">
-      <img src="{{ '/assets/img/llima-logo.webp' | relative_url }}" alt="L.LIMA Projetos e Soluções Industriais: página inicial" width="450" height="144">
+      <img class="logo-claro" src="{{ '/assets/img/llima-logo.webp' | relative_url }}" alt="L.LIMA Projetos e Soluções Industriais: página inicial" width="450" height="144">
+      <img class="logo-escuro" src="{{ '/assets/img/llima-logo-branco.webp' | relative_url }}" alt="" width="450" height="144" aria-hidden="true">
     </a>
+    <div class="topo__acoes">
+    <button class="tema-botao" type="button" aria-label="Ativar o tema escuro" title="Dia ou noite">
+      <svg class="ic-sol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+      <svg class="ic-lua" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
     <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
       <span class="menu-botao__abrir">{% include icone.html nome="menu" %}</span>
       <span class="menu-botao__fechar">{% include icone.html nome="fechar" %}</span>
       <span class="menu-botao__texto">Menu</span>
     </button>
+    </div>
     <nav id="menu-principal" class="menu" aria-label="Menu principal">
       <ul class="menu__lista">
         <li><a href="{{ '/' | relative_url }}"{% if url == '/' %} aria-current="page"{% endif %}>Início</a></li>
