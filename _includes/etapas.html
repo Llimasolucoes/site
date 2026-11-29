@@ -8,7 +8,7 @@ Bloco de etapas numeradas. Parâmetros: etapas (lista com titulo, texto e client
     <h3 class="etapa__titulo">{{ e.titulo }}</h3>
     {%- if e.texto %}<p>{{ e.texto }}</p>{% endif %}
     {%- if e.cliente %}
-    <p class="etapa__cliente">{% include icone.html nome="usuario" tamanho="16" %}<span><strong>Com você:</strong> {{ e.cliente }}</span></p>
+    <p class="etapa__cliente">{% include icone.html nome="usuario" tamanho="16" %}<span><strong>{{ include.rotulo | default: "Com você:" }}</strong> {{ e.cliente }}</span></p>
     {%- endif %}
   </li>
   {%- endfor %}

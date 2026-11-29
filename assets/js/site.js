@@ -58,6 +58,22 @@
     itens.forEach(function (el) { el.classList.add('visivel'); });
   }
 
+  /* ---------- Simulador 3D: só carrega quando o visitante pede (página leve até o clique) ---------- */
+  document.querySelectorAll('[data-sim]').forEach(function (box) {
+    var botao = box.querySelector('.sim__play');
+    if (!botao) return;
+    botao.addEventListener('click', function () {
+      var f = document.createElement('iframe');
+      f.src = box.getAttribute('data-sim');
+      f.title = 'Simulador 3D interativo do projeto';
+      f.setAttribute('allow', 'fullscreen');
+      f.setAttribute('loading', 'eager');
+      box.appendChild(f);
+      botao.remove();
+      f.focus();
+    });
+  });
+
   /* ---------- Contato: acrescenta o serviço à mensagem do WhatsApp (?servico=...) ---------- */
   var servico = new URLSearchParams(window.location.search).get('servico');
   if (servico && servico.length < 80) {

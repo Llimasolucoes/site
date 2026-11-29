@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /simuladores/
 
 Sitemap: https://llimasolucoes.com.br/sitemap.xml

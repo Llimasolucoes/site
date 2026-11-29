@@ -710,3 +710,51 @@ main:focus { outline: none; }
 .canal--destaque .icone { color: var(--verde-whats); }
 .hero--foto .botao--whats { background: var(--verde-whats); color: var(--branco); }
 .hero--foto .botao--whats:hover { background: #136135; }
+
+/* ==========================================================================
+   PROJETOS: cartão de resumo, página do projeto e simulador 3D
+   ========================================================================== */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.tags li { padding: 4px 10px; border-radius: 999px; background: var(--azul-claro); color: var(--azul); font-weight: 700; font-size: .82rem; letter-spacing: .02em; }
+.tags--hero { margin-top: 18px; }
+.hero--foto .tags--hero li { background: rgba(24, 180, 232, .16); color: var(--ciano-claro); }
+
+.projetos { list-style: none; display: grid; gap: 28px; }
+.projeto-card {
+  display: grid; background: var(--branco); border: 1px solid var(--linha); border-top: 4px solid var(--ciano);
+  border-radius: var(--raio); overflow: hidden; box-shadow: var(--sombra);
+}
+@media (min-width: 960px) { .projeto-card { grid-template-columns: 1.1fr 1fr; } }
+.projeto-card__img { position: relative; display: block; background: #e3e8ef; overflow: hidden; }
+.projeto-card__img img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .5s ease; }
+.projeto-card:hover .projeto-card__img img { transform: scale(1.03); }
+.projeto-card__selo {
+  position: absolute; left: 16px; top: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px;
+  border-radius: 999px; background: var(--noite); color: var(--ciano-claro); font: 700 .8rem var(--fonte-titulo); letter-spacing: .04em;
+}
+.projeto-card__corpo { padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+.projeto-card__corpo .sobretitulo { margin: 0; }
+.projeto-card__titulo { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin: 0; }
+.projeto-card__titulo a { color: inherit; text-decoration: none; }
+.projeto-card__titulo a:hover { color: var(--vermelho); }
+.projeto-card__corpo p { color: var(--cinza-texto); margin: 0; }
+.projeto-card__corpo .botao { margin-top: 6px; }
+.projetos__nota { margin-top: 28px; color: var(--cinza-texto); font-size: .95rem; }
+
+.numeros--claro { background: var(--noite-2); }
+
+.sim { position: relative; aspect-ratio: 16 / 9; border-radius: var(--raio); overflow: hidden; background: #eef2f6; box-shadow: 0 20px 50px rgba(0, 0, 0, .35); }
+.sim__poster { width: 100%; height: 100%; object-fit: cover; filter: saturate(.9); }
+.sim iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sim__play {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 16px; width: 100%;
+  background: rgba(6, 26, 61, .45); border: 0; cursor: pointer; color: var(--branco); transition: background .2s;
+}
+.sim__play:hover { background: rgba(6, 26, 61, .3); }
+.sim__play-icone { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 50%; background: var(--ciano); color: var(--noite); box-shadow: 0 0 0 10px rgba(24, 180, 232, .25); }
+.sim__play-txt { display: flex; flex-direction: column; text-align: left; font: 700 clamp(1rem, 2.2vw, 1.35rem) var(--fonte-titulo); }
+.sim__play-txt small { font: 400 .9rem var(--fonte-texto); color: var(--texto-claro-2); margin-top: 2px; }
+.sim__nota { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; margin: 16px 0 0; color: var(--texto-claro-2); font-size: .95rem; }
+.sim__nota a { color: var(--ciano); font-weight: 700; display: inline-flex; align-items: center; gap: 6px; }
+.sim__nota a:hover { color: var(--branco); }
+@media (max-width: 640px) { .sim__play { flex-direction: column; } .sim__play-txt { text-align: center; } .sim__play-icone { width: 56px; height: 56px; } }
