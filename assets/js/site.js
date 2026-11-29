@@ -85,6 +85,11 @@
     var botao = box.querySelector('.sim__play');
     if (!botao) return;
     botao.addEventListener('click', function () {
+      // no celular e tablet o simulador abre em tela cheia (dentro da página ficaria pequeno demais para usar)
+      if (window.matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
+        window.location.href = box.getAttribute('data-sim');
+        return;
+      }
       var f = document.createElement('iframe');
       f.src = box.getAttribute('data-sim');
       f.title = 'Simulador 3D interativo do projeto';

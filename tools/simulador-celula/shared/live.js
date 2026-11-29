@@ -100,7 +100,7 @@ function makeLabels(st) {
 
 const CSS = `
 html,body{background:#eef2f6;overflow:hidden;margin:0}
-#app{position:absolute!important;inset:auto!important;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
+#app{position:fixed!important;inset:auto!important;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
 #gl{position:absolute;left:0;top:0;width:${W}px;height:${H}px;touch-action:none;cursor:grab}
 #gl.drag{cursor:grabbing}
 .bt{pointer-events:auto;cursor:pointer}
@@ -117,8 +117,11 @@ html,body{background:#eef2f6;overflow:hidden;margin:0}
 .load .tx{font:700 12px 'Libre Franklin',sans-serif;letter-spacing:1.6px;color:#0A3A7A;text-transform:uppercase}
 .load .sub{font-size:13px;color:#5f6873;max-width:420px;text-align:center;line-height:1.5}
 .load .err{color:#C62828}
-.turn{position:fixed;left:0;right:0;bottom:14px;text-align:center;font:700 12px/1.4 Lato,sans-serif;letter-spacing:1px;color:#5f6873;text-transform:uppercase;display:none}
-@media (orientation:portrait) and (max-width:820px){.turn{display:block}}
+.turn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:8px;background:rgba(6,26,61,.9);color:#fff;font:700 15px/1.4 'Libre Franklin',sans-serif;text-align:center;display:none;z-index:60;pointer-events:none;transition:opacity .6s}
+.girado .turn{display:block}
+.turn.some{opacity:0}
+.voltar{position:absolute;right:28px;top:40px;height:34px;padding:0 16px;display:flex;align-items:center;border-radius:4px;background:#0A3A7A;color:#fff;font:700 13px 'Libre Franklin',sans-serif;letter-spacing:.4px;text-decoration:none;pointer-events:auto}
+.voltar:hover{background:#061A3D}
 `;
 
 export async function runLive({modelo, logo}) {
@@ -160,9 +163,24 @@ export async function runLive({modelo, logo}) {
   const leve = matchMedia('(pointer: coarse)').matches || Math.min(innerWidth, innerHeight) < 700;
   let tier = leve || /[?&]revisao/.test(location.search) ? 2 : 0;
   let scale = 1;
+  // celular em pé: o painel gira 90° e ocupa a tela inteira (basta virar o celular para ler)
+  let girado = false;
+  let ox = 0;
+  let oy = 0;
   const fit = () => {
-    scale = Math.min(innerWidth / W, innerHeight / H);
-    app.style.transform = `translate(${(innerWidth - W * scale) / 2}px, ${(innerHeight - H * scale) / 2}px) scale(${scale})`;
+    girado = innerHeight > innerWidth && innerWidth < 820;
+    if (girado) {
+      scale = Math.min(innerHeight / W, innerWidth / H);
+      ox = (innerWidth - H * scale) / 2;
+      oy = (innerHeight - W * scale) / 2;
+      app.style.transform = `translate(${ox + H * scale}px, ${oy}px) rotate(90deg) scale(${scale})`;
+    } else {
+      scale = Math.min(innerWidth / W, innerHeight / H);
+      ox = (innerWidth - W * scale) / 2;
+      oy = (innerHeight - H * scale) / 2;
+      app.style.transform = `translate(${ox}px, ${oy}px) scale(${scale})`;
+    }
+    document.body.classList.toggle('girado', girado);
     st.resize(W, H, clamp((devicePixelRatio || 1) * scale, 0.75, TIERS[tier].pr));
   };
   const applyTier = () => {
@@ -171,17 +189,25 @@ export async function runLive({modelo, logo}) {
   };
   applyTier();
   addEventListener('resize', fit);
-  const toStage = (cx, cy) => {
-    const r = app.getBoundingClientRect();
-    return [(cx - r.left) / scale, (cy - r.top) / scale];
-  };
+  addEventListener('orientationchange', () => setTimeout(fit, 250));
+  // tela -> coordenadas do painel (1600 x 900), com ou sem o giro
+  const toStage = (cx, cy) => (girado ? [(cy - oy) / scale, (ox + H * scale - cx) / scale] : [(cx - ox) / scale, (cy - oy) / scale]);
   const tourChip = document.createElement('div');
   tourChip.className = 'tourchip';
   ui.root.appendChild(tourChip);
   const note = document.createElement('div');
   note.className = 'turn';
-  note.textContent = 'Gire o celular para ver o painel completo';
+  note.textContent = 'Vire o celular para ver o simulador';
   document.body.appendChild(note);
+  setTimeout(() => note.classList.add('some'), 6000);
+  if (window.top === window && location.protocol !== 'file:') {
+    const volta = document.createElement('a');
+    volta.className = 'voltar';
+    const ref = document.referrer && document.referrer.startsWith(location.origin) && !document.referrer.includes('/simuladores/') ? document.referrer : '/projetos/celula-robotizada-solda-mig-mag/';
+    volta.href = ref;
+    volta.innerHTML = '← Voltar ao projeto';
+    ui.root.appendChild(volta);
+  }
 
   // ------------------------------------------------------------ estado
   let T = 0; // relógio da página
@@ -326,15 +352,17 @@ export async function runLive({modelo, logo}) {
   });
   let drag = null;
   canvas.addEventListener('pointerdown', (e) => {
-    drag = {x: e.clientX, y: e.clientY};
+    const [x, y] = toStage(e.clientX, e.clientY);
+    drag = {x, y};
     canvas.setPointerCapture(e.pointerId);
     canvas.classList.add('drag');
   });
   canvas.addEventListener('pointermove', (e) => {
     if (!drag) return;
-    off.az += ((e.clientX - drag.x) / scale) * 0.3;
-    off.el = clamp(off.el + ((e.clientY - drag.y) / scale) * 0.2, -20, 60);
-    drag = {x: e.clientX, y: e.clientY};
+    const [x, y] = toStage(e.clientX, e.clientY);
+    off.az += (x - drag.x) * 0.3;
+    off.el = clamp(off.el + (y - drag.y) * 0.2, -20, 60);
+    drag = {x, y};
     lastInput = T;
   });
   const endDrag = () => {
