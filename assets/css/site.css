@@ -790,3 +790,35 @@ main:focus { outline: none; }
 .destaque-projeto .botao--secundario { background: transparent; color: var(--branco); border-color: rgba(255, 255, 255, .7); }
 .destaque-projeto .botao--secundario:hover { background: rgba(255, 255, 255, .1); border-color: var(--branco); color: var(--branco); }
 .destaque-projeto :focus-visible { outline-color: var(--ciano); }
+
+/* Aviso NOVO com mais destaque */
+.chip-novo {
+  gap: 12px; margin-bottom: 22px; padding: 8px 8px 8px 8px; font-size: 1.05rem;
+  background: linear-gradient(90deg, rgba(24, 180, 232, .28), rgba(24, 180, 232, .12));
+  border: 2px solid var(--ciano); box-shadow: 0 0 0 0 rgba(24, 180, 232, .5), 0 8px 24px rgba(0, 0, 0, .25);
+  animation: chipBrilho 2.6s ease-in-out infinite; max-width: 100%;
+}
+.chip-novo b {
+  display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; background: var(--vermelho); color: var(--branco);
+  font-size: .82rem; letter-spacing: .1em; flex-shrink: 0;
+}
+.chip-novo b i { width: 8px; height: 8px; border-radius: 50%; background: var(--branco); animation: piscar 1.2s steps(2) infinite; }
+.chip-novo__ic { color: var(--ciano-claro); flex-shrink: 0; }
+.chip-novo span { color: var(--branco); }
+.chip-novo strong { color: var(--ciano-claro); }
+.chip-novo em {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 999px; flex-shrink: 0;
+  background: var(--ciano); color: var(--noite); font: 700 .92rem var(--fonte-titulo); font-style: normal;
+}
+.chip-novo em .icone { color: var(--noite); }
+.chip-novo:hover { background: linear-gradient(90deg, rgba(24, 180, 232, .4), rgba(24, 180, 232, .2)); transform: translateY(-1px); }
+.chip-novo:hover em { background: var(--ciano-claro); }
+@keyframes chipBrilho { 50% { box-shadow: 0 0 0 8px rgba(24, 180, 232, 0), 0 0 28px rgba(24, 180, 232, .45), 0 8px 24px rgba(0, 0, 0, .25); } }
+@keyframes piscar { 50% { opacity: .2; } }
+@media (max-width: 640px) {
+  .chip-novo { flex-wrap: wrap; border-radius: 14px; font-size: .98rem; }
+  .chip-novo span { flex: 1 1 60%; }
+  .chip-novo__ic { display: none; }
+  .chip-novo em { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .chip-novo, .chip-novo b i { animation: none; } }

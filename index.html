@@ -16,7 +16,7 @@ Para editar, altere só o texto (não as tags < >). Veja COMO-EDITAR.md.
   <div class="container hero__grade">
     <div class="hero__texto">
       {%- if destaque %}
-      <a class="chip-novo" href="{{ destaque.url | relative_url }}" data-umami-event="Início - aviso do projeto 3D" data-umami-event-pagina="/"><b>Novo</b><span>Explore em 3D uma célula robotizada projetada pela L.LIMA</span>{% include icone.html nome="seta" tamanho="16" %}</a>
+      <a class="chip-novo" href="{{ destaque.url | relative_url }}" data-umami-event="Início - aviso do projeto 3D" data-umami-event-pagina="/"><b><i aria-hidden="true"></i>Novo</b>{% include icone.html nome="simulacao" tamanho="22" classe="chip-novo__ic" %}<span><strong>Explore em 3D</strong> uma célula robotizada projetada pela L.LIMA</span><em>Ver agora{% include icone.html nome="seta" tamanho="18" %}</em></a>
       {%- endif %}
       <h1><span class="sobretitulo">Engenharia e automação industrial · Diadema - SP · Atendimento em todo o Brasil</span>Engenharia, automação e fabricação, com quem acompanha você de perto</h1>
       <p class="hero__sub">Projetos mecânicos e elétricos, robótica industrial, gestão de projetos, adequação à NR-12 e fabricação de componentes, com atendimento próximo do primeiro contato à entrega.</p>
