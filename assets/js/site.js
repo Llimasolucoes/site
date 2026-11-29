@@ -84,20 +84,45 @@
   document.querySelectorAll('[data-sim]').forEach(function (box) {
     var botao = box.querySelector('.sim__play');
     if (!botao) return;
-    botao.addEventListener('click', function () {
-      // no celular e tablet o simulador abre em tela cheia (dentro da página ficaria pequeno demais para usar)
-      if (window.matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
-        window.location.href = box.getAttribute('data-sim');
-        return;
-      }
+    var url = box.getAttribute('data-sim');
+    var celular = window.matchMedia('(max-width: 900px), (pointer: coarse)').matches;
+    var abre = function () {
       var f = document.createElement('iframe');
-      f.src = box.getAttribute('data-sim');
+      f.src = url;
       f.title = 'Simulador 3D interativo do projeto';
       f.setAttribute('allow', 'fullscreen');
-      f.setAttribute('loading', 'eager');
       box.appendChild(f);
       botao.remove();
       f.focus();
+      return f;
+    };
+    var fecha = function () {
+      var f = box.querySelector('iframe');
+      if (f) f.remove();
+      box.classList.remove('sim--cheia');
+      if (!botao.parentNode) box.appendChild(botao);
+      if (screen.orientation && screen.orientation.unlock) try { screen.orientation.unlock(); } catch (e) {}
+    };
+    botao.addEventListener('click', function () {
+      if (!celular) { abre(); return; }
+      // celular: tela cheia na horizontal quando o aparelho permite (Android); senão abre a página do simulador
+      if (document.fullscreenEnabled && box.requestFullscreen) {
+        box.classList.add('sim--cheia');
+        abre();
+        box.requestFullscreen({navigationUI: 'hide'}).then(function () {
+          if (screen.orientation && screen.orientation.lock) return screen.orientation.lock('landscape').catch(function () {});
+        }).catch(function () { window.location.href = url; });
+      } else {
+        window.location.href = url;
+      }
+    });
+    document.addEventListener('fullscreenchange', function () {
+      if (!document.fullscreenElement && box.classList.contains('sim--cheia')) fecha();
+    });
+    window.addEventListener('message', function (e) {
+      if (e.origin !== window.location.origin || e.data !== 'sair-simulador') return;
+      if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+      fecha();
     });
   });
 

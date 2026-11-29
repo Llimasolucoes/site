@@ -899,3 +899,5 @@ main:focus { outline: none; }
 [data-tema="escuro"] .vitrine-3d__titulo { color: var(--azul); }
 [data-tema="escuro"] .projeto-card__selo { background: #061226; }
 [data-tema="escuro"] .menu__lista a[aria-current="page"], [data-tema="escuro"] .menu__lista a.ativo { color: var(--branco); }
+.sim:fullscreen, .sim.sim--cheia:fullscreen { aspect-ratio: auto; width: 100vw; height: 100vh; border-radius: 0; background: #eef2f6; }
+.sim:fullscreen .sim__poster { display: none; }

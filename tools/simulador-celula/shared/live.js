@@ -117,11 +117,19 @@ html,body{background:#eef2f6;overflow:hidden;margin:0}
 .load .tx{font:700 12px 'Libre Franklin',sans-serif;letter-spacing:1.6px;color:#0A3A7A;text-transform:uppercase}
 .load .sub{font-size:13px;color:#5f6873;max-width:420px;text-align:center;line-height:1.5}
 .load .err{color:#C62828}
-.turn{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:14px 22px;border-radius:8px;background:rgba(6,26,61,.9);color:#fff;font:700 15px/1.4 'Libre Franklin',sans-serif;text-align:center;display:none;z-index:60;pointer-events:none;transition:opacity .6s}
-.girado .turn{display:block}
-.turn.some{opacity:0}
-.voltar{position:absolute;right:28px;top:40px;height:34px;padding:0 16px;display:flex;align-items:center;border-radius:4px;background:#0A3A7A;color:#fff;font:700 13px 'Libre Franklin',sans-serif;letter-spacing:.4px;text-decoration:none;pointer-events:auto}
-.voltar:hover{background:#061A3D}
+.vire{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:28px;background:rgba(6,26,61,.94);color:#fff;text-align:center;font-family:Lato,sans-serif}
+.vire.on{display:flex}
+.vire__cel{width:58px;height:96px;border:4px solid #18B4E8;border-radius:12px;position:relative;animation:girar 2.4s ease-in-out infinite}
+.vire__cel:after{content:"";position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#18B4E8}
+@keyframes girar{0%,20%{transform:rotate(0)}50%,80%{transform:rotate(90deg)}100%{transform:rotate(0)}}
+.vire h2{margin:8px 0 0;font:700 24px 'Libre Franklin',sans-serif}
+.vire p{margin:0;max-width:300px;font-size:15px;line-height:1.5;color:#B9C8DD}
+.vire button{min-height:48px;padding:0 22px;border-radius:6px;border:0;font:700 16px 'Libre Franklin',sans-serif;cursor:pointer}
+.vire .cheia{background:#18B4E8;color:#061A3D}
+.vire .seguir{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.6)}
+.sair{position:fixed;right:12px;top:12px;z-index:90;display:flex;align-items:center;gap:6px;height:44px;padding:0 16px;border:0;border-radius:22px;background:rgba(6,26,61,.88);color:#fff;font:700 15px 'Libre Franklin',sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.3);cursor:pointer}
+.sair span{font-size:20px;line-height:1}
+.girado .sair{top:auto;right:12px;bottom:12px;transform-origin:100% 100%;transform:translateX(-44px) rotate(90deg)}
 `;
 
 export async function runLive({modelo, logo}) {
@@ -195,18 +203,52 @@ export async function runLive({modelo, logo}) {
   const tourChip = document.createElement('div');
   tourChip.className = 'tourchip';
   ui.root.appendChild(tourChip);
-  const note = document.createElement('div');
-  note.className = 'turn';
-  note.textContent = 'Vire o celular para ver o simulador';
-  document.body.appendChild(note);
-  setTimeout(() => note.classList.add('some'), 6000);
-  if (window.top === window && location.protocol !== 'file:') {
-    const volta = document.createElement('a');
-    volta.className = 'voltar';
-    const ref = document.referrer && document.referrer.startsWith(location.origin) && !document.referrer.includes('/simuladores/') ? document.referrer : '/projetos/celula-robotizada-solda-mig-mag/';
-    volta.href = ref;
-    volta.innerHTML = '← Voltar ao projeto';
-    ui.root.appendChild(volta);
+  // ------------------------------------------------------------ celular: aviso para virar a tela, tela cheia e botão Sair
+  const toque = matchMedia('(pointer: coarse)').matches || Math.min(screen.width, screen.height) < 820;
+  const noIframe = window.top !== window;
+  const podeCheia = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen) && !noIframe;
+  const vire = document.createElement('div');
+  vire.className = 'vire';
+  vire.innerHTML = `<div class="vire__cel" aria-hidden="true"></div><h2>Vire o celular</h2><p>O simulador foi feito para a tela na horizontal. Vire o celular para usar com a tela inteira.</p>${podeCheia ? '<button class="cheia" type="button">Abrir em tela cheia</button>' : ''}<button class="seguir" type="button">Continuar assim</button>`;
+  document.body.appendChild(vire);
+  let vireFechado = false;
+  const cheia = async () => {
+    try {
+      await document.documentElement.requestFullscreen({navigationUI: 'hide'});
+      await screen.orientation?.lock?.('landscape');
+    } catch (e) {
+      /* o aparelho não permite: segue com o aviso de virar */
+    }
+  };
+  vire.querySelector('.cheia')?.addEventListener('click', () => {
+    vireFechado = true;
+    cheia();
+    vire.classList.remove('on');
+  });
+  vire.querySelector('.seguir').addEventListener('click', () => {
+    vireFechado = true;
+    vire.classList.remove('on');
+  });
+  const avisoVire = () => vire.classList.toggle('on', toque && !vireFechado && innerHeight > innerWidth);
+  addEventListener('resize', avisoVire);
+  avisoVire();
+  // Sair: no celular sempre; no computador quando o simulador é aberto sozinho (fora da página do projeto)
+  if (location.protocol !== 'file:' && (toque || !noIframe)) {
+    const sair = document.createElement('button');
+    sair.className = 'sair';
+    sair.type = 'button';
+    sair.innerHTML = '<span aria-hidden="true">✕</span> Sair';
+    sair.addEventListener('click', async () => {
+      if (document.fullscreenElement) await document.exitFullscreen().catch(() => {});
+      if (noIframe) {
+        window.parent.postMessage('sair-simulador', location.origin);
+        return;
+      }
+      const ref = document.referrer;
+      if (ref && ref.startsWith(location.origin) && !ref.includes('/simuladores/') && history.length > 1) history.back();
+      else location.href = '/projetos/celula-robotizada-solda-mig-mag/';
+    });
+    document.body.appendChild(sair);
   }
 
   // ------------------------------------------------------------ estado
