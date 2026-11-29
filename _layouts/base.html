@@ -2,12 +2,13 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cloud.umami.is 'sha256-lB+8vyVJ5cvs8tprIG0PCQZPgur60KQtyWr0VzVdHwk='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://cloud.umami.is https://api-gateway.umami.dev; form-action 'none'; base-uri 'self'; object-src 'none'; frame-src 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- comment -%} Se alterar o script abaixo, atualize o hash sha256 na Content-Security-Policy acima. {%- endcomment -%}
-<script>document.documentElement.classList.add('js')</script>
+<script>(function(){var d=document.documentElement,t;d.classList.add('js');try{t=localStorage.getItem('tema')}catch(e){}if(t!=='claro'&&t!=='escuro'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'escuro':'claro'}d.setAttribute('data-tema',t)})()</script>
 {% include head-seo.html %}
+<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#0A3A7A">
 <link rel="icon" type="image/png" href="{{ '/favicon.png' | relative_url }}">
 <link rel="apple-touch-icon" href="{{ '/assets/img/apple-touch-icon.png' | relative_url }}">

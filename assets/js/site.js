@@ -2,6 +2,28 @@
 (function () {
   'use strict';
 
+  /* ---------- Tema dia/noite (guardado só neste navegador, sem cookies) ---------- */
+  var raiz = document.documentElement;
+  var temaBotao = document.querySelector('.tema-botao');
+  var marcaTema = function () {
+    var escuro = raiz.getAttribute('data-tema') === 'escuro';
+    if (temaBotao) {
+      temaBotao.setAttribute('aria-label', escuro ? 'Ativar o tema claro' : 'Ativar o tema escuro');
+      temaBotao.setAttribute('aria-pressed', String(escuro));
+    }
+    var cor = document.querySelector('meta[name="theme-color"]');
+    if (cor) cor.setAttribute('content', escuro ? '#0a1527' : '#0A3A7A');
+  };
+  marcaTema();
+  if (temaBotao) {
+    temaBotao.addEventListener('click', function () {
+      var novo = raiz.getAttribute('data-tema') === 'escuro' ? 'claro' : 'escuro';
+      raiz.setAttribute('data-tema', novo);
+      try { localStorage.setItem('tema', novo); } catch (e) {}
+      marcaTema();
+    });
+  }
+
   /* ---------- Menu principal (celular) ---------- */
   var menuBotao = document.querySelector('.menu-botao');
   var menu = document.getElementById('menu-principal');
