@@ -822,3 +822,27 @@ main:focus { outline: none; }
   .chip-novo em { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .chip-novo, .chip-novo b i { animation: none; } }
+
+/* Início: vitrine do projeto 3D no topo (no lugar do cartão de contato) */
+.vitrine-3d {
+  display: block; max-width: 440px; width: 100%; justify-self: center; text-decoration: none; color: var(--texto);
+  background: var(--branco); border-radius: var(--raio); overflow: hidden; border-top: 4px solid var(--ciano);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, .3); transition: transform .25s, box-shadow .25s;
+}
+.vitrine-3d:hover { transform: translateY(-4px); box-shadow: 0 30px 60px rgba(0, 0, 0, .38); color: var(--texto); }
+.vitrine-3d__img { position: relative; display: block; background: #e3e8ef; }
+.vitrine-3d__img img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform .5s ease; }
+.vitrine-3d:hover .vitrine-3d__img img { transform: scale(1.04); }
+.vitrine-3d__play {
+  position: absolute; left: 50%; top: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; background: var(--ciano); color: var(--noite);
+  box-shadow: 0 0 0 10px rgba(24, 180, 232, .28); animation: pulso 2.4s ease-in-out infinite;
+}
+.vitrine-3d__corpo { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 20px; }
+.vitrine-3d__sobre { font: 700 .78rem var(--fonte-texto); letter-spacing: .1em; text-transform: uppercase; color: var(--vermelho); }
+.vitrine-3d__titulo { font: 700 1.2rem/1.25 var(--fonte-titulo); color: var(--azul); }
+.vitrine-3d__texto { color: var(--cinza-texto); font-size: .97rem; line-height: 1.45; }
+.vitrine-3d__cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; font: 700 1rem var(--fonte-titulo); color: var(--azul); }
+.vitrine-3d:hover .vitrine-3d__cta { color: var(--vermelho); }
+.vitrine-3d:focus-visible { outline: 3px solid var(--ciano); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .vitrine-3d__play { animation: none; } .vitrine-3d:hover { transform: none; } }
