@@ -62,9 +62,20 @@ cada uma está em `assets/img/fotos/CREDITOS.txt`). O ideal é trocá-las aos po
   (também é a foto do card do serviço). Fotos extras abaixo dos cards: campo `galeria`.
 - **Cor de cada serviço:** campos `cor` (cor do destaque) e `cor_icone` (cor do ícone sobre ela).
 
-### Publicar Projetos ou Conteúdos
-Hoje essas páginas estão como "Em construção" e fora do Google (`robots: "noindex, follow"`
-e `sitemap: false`). Quando houver conteúdo, apague essas duas linhas no topo do arquivo.
+### Projetos
+A página `/projetos/` mostra um cartão de resumo para cada projeto; o botão **Ver o projeto** abre a página completa.
+Cada projeto é uma pasta em `projetos/` com um `index.md` (`layout: projeto`). Todo o texto fica no cabeçalho desse arquivo:
+- **Cartão de resumo:** `nome`, `categoria`, `resumo_curto`, `destaques`, `tags` e `card_img` (foto do cartão).
+- **Página do projeto:** `h1`, `subtitulo`, `ficha`, `resumo`, `cases` (desafio, solução, resultado), `numeros`, `etapas`, `galeria`.
+- **Simulador 3D (opcional):** `simulador` (endereço da página do simulador) e `sim_poster` (imagem antes do clique).
+  O simulador só carrega quando o visitante clica em "Iniciar o simulador 3D", para a página continuar leve.
+- **Novo projeto:** copie a pasta `projetos/celula-robotizada-solda-mig-mag/`, troque o nome da pasta e os textos, e ajuste `ordem`.
+  Só publique projetos autorizados pelo cliente (ou sem identificação do cliente).
+O código do simulador da célula de solda está em `tools/simulador-celula/` (veja o LEIA-ME de lá).
+
+### Publicar Conteúdos
+A página Conteúdos está como "Em construção" e fora do Google (`robots: "noindex, follow"` e `sitemap: false`).
+Quando houver artigos, apague essas duas linhas no topo do arquivo.
 
 ### Estatísticas de visitas (Umami)
 Painel em https://cloud.umami.is (região União Europeia, sem cookies). O ID do site fica em `_config.yml`

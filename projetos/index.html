@@ -1,25 +1,50 @@
 ---
 layout: base
 nome: Projetos
-title: "Projetos e Cases | L.LIMA Projetos e Soluções Industriais"
-description: "Em breve, cases dos projetos de engenharia, automação e fabricação entregues pela L.LIMA para indústrias de todo o Brasil."
-robots: "noindex, follow"
-sitemap: false
+title: "Projetos de Engenharia e Automação Industrial | L.LIMA"
+description: "Projetos de engenharia, robótica e automação industrial da L.LIMA: célula robotizada de solda MIG/MAG com gabarito duplo e simulador 3D interativo."
 ---
 {%- comment -%}
-EM CONSTRUÇÃO. Quando houver cases autorizados, remova as linhas "robots" e "sitemap" acima
-para a página voltar a aparecer no Google.
+PROJETOS: cada projeto é uma pasta em /projetos/ com um index.md (layout: projeto).
+O cartão de resumo abaixo é montado automaticamente a partir do cabeçalho de cada projeto.
 {%- endcomment -%}
-<section class="aviso hero hero--foto">
-  {% include hero-fundo.html nome="celula-robotizada-solda-automotiva" %}
+{%- assign projetos = site.pages | where: "layout", "projeto" | sort: "ordem" -%}
+<section class="hero hero--foto hero--interno">
+  {% include hero-fundo.html nome="projeto-celula-solda-geral" %}
   <div class="container">
-    {% include migalhas.html %}
-    <span class="aviso__selo">{% include icone.html nome="relogio" tamanho="16" %}Em construção</span>
-    <h1>Projetos</h1>
-    <p>Em breve, cases dos projetos que entregamos.</p>
-    <div class="botoes botoes--centro">
-      <a class="botao botao--primario" href="{{ '/contato/' | relative_url }}">Fale com a gente</a>
-      <a class="botao botao--secundario" href="{{ '/servicos/' | relative_url }}">Conheça os serviços</a>
+    <div class="hero__texto hero__texto--largo">
+      {% include migalhas.html %}
+      <h1><span class="sobretitulo">Projetos de engenharia e automação industrial</span>Projetos</h1>
+      <p class="hero__sub">Projetos desenvolvidos pela L.LIMA, apresentados a partir do modelo em CAD. Veja o resumo de cada um e entre no projeto para explorar os detalhes e o simulador 3D.</p>
     </div>
   </div>
 </section>
+
+<section class="secao" aria-labelledby="lista-projetos">
+  <div class="container">
+    <header class="secao__cabeca">
+      {% include barra.html %}
+      <h2 id="lista-projetos">Projetos em destaque</h2>
+    </header>
+    <ul class="projetos">
+      {%- for p in projetos %}
+      <li class="projeto-card reveal">
+        <a class="projeto-card__img" href="{{ p.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include foto.html nome=p.card_img sizes="(min-width: 960px) 560px, 100vw" %}{% if p.simulador %}<span class="projeto-card__selo">{% include icone.html nome="simulacao" tamanho="16" %}Simulador 3D</span>{% endif %}</a>
+        <div class="projeto-card__corpo">
+          <span class="sobretitulo">{{ p.categoria }}</span>
+          <h3 class="projeto-card__titulo"><a href="{{ p.url | relative_url }}">{{ p.nome }}</a></h3>
+          <p>{{ p.resumo_curto }}</p>
+          <ul class="lista-check">
+            {%- for d in p.destaques %}<li>{% include icone.html nome="check" tamanho="18" %}<span>{{ d }}</span></li>{% endfor %}
+          </ul>
+          <ul class="tags">{% for t in p.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+          <a class="botao botao--primario" href="{{ p.url | relative_url }}" data-umami-event="Projetos - ver projeto" data-umami-event-projeto="{{ p.nome }}">Ver o projeto{% include icone.html nome="seta" tamanho="18" %}</a>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="projetos__nota">Novos projetos são publicados aqui conforme a autorização de cada cliente.</p>
+  </div>
+</section>
+
+{% include chamada-final.html titulo="Tem um projeto parecido?" texto="Conte o que você precisa. Um engenheiro responde pessoalmente e acompanha você do conceito à entrega." %}

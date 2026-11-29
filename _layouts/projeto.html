@@ -1,0 +1,115 @@
+---
+layout: base
+---
+{%- comment -%}
+Página de um projeto (case). Todo o texto vem do cabeçalho do arquivo index.md de cada projeto.
+Estrutura: topo · resumo (desafio, solução, resultado) · simulador 3D (carrega só ao clicar) · números ·
+como funciona · imagens · serviços envolvidos · chamada final.
+{%- endcomment -%}
+<section class="hero hero--foto" style="--cor: #18B4E8;">
+  {% include hero-fundo.html nome=page.hero_img %}
+  <div class="container hero__grade">
+    <div class="hero__texto">
+      {% include migalhas.html %}
+      <h1><span class="sobretitulo">{{ page.categoria }}</span>{{ page.h1 }}</h1>
+      <p class="hero__sub">{{ page.subtitulo }}</p>
+      <ul class="tags tags--hero">
+        {%- for t in page.tags %}<li>{{ t }}</li>{% endfor %}
+      </ul>
+      <div class="botoes">
+        {%- if page.simulador %}
+        <a class="botao botao--primario" href="#simulador">{% include icone.html nome="simulacao" tamanho="20" %}Abrir simulador 3D</a>
+        {%- endif %}
+        <a class="botao botao--secundario" href="{{ '/contato/' | relative_url }}" data-umami-event="Solicitar orçamento - projeto" data-umami-event-pagina="{{ page.url }}">Quero um projeto assim</a>
+      </div>
+    </div>
+    <aside class="hero__ficha" aria-label="Ficha do projeto">
+      <span class="hero__ficha-icone">{% include icone.html nome="robo" tamanho="32" %}</span>
+      <ul class="lista-check">
+        {%- for p in page.ficha %}
+        <li>{% include icone.html nome="check" tamanho="18" %}<span>{{ p }}</span></li>
+        {%- endfor %}
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="secao" aria-labelledby="resumo-titulo">
+  <div class="container">
+    <header class="secao__cabeca">
+      {% include barra.html %}
+      <h2 id="resumo-titulo">Resumo do projeto</h2>
+      <p>{{ page.resumo }}</p>
+    </header>
+    <ul class="grade grade--3">
+      {%- for c in page.cases %}
+      <li class="card card--cor reveal" style="--cor: {{ c.cor }}; --cor-icone: #FFFFFF;">
+        <span class="card__icone">{% include icone.html nome=c.icone tamanho="28" %}</span>
+        <h3 class="card__titulo">{{ c.titulo }}</h3>
+        <p>{{ c.texto }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{%- if page.simulador %}
+<section class="secao secao--escura" id="simulador" aria-labelledby="sim-titulo">
+  <div class="container">
+    <header class="secao__cabeca">
+      {% include barra.html %}
+      <h2 id="sim-titulo">Simulador 3D interativo</h2>
+      <p>Modelo 3D feito a partir do projeto em CAD. Veja o ciclo completo, troque as vistas, gire, aproxime e deixe o gabarito translúcido para ver a peça.</p>
+    </header>
+    <div class="sim" data-sim="{{ page.simulador | relative_url }}">
+      {% include foto.html nome=page.sim_poster classe="sim__poster" sizes="(min-width: 1180px) 1140px, 100vw" %}
+      <button class="sim__play" type="button" data-umami-event="Simulador 3D - iniciar" data-umami-event-pagina="{{ page.url }}">
+        <span class="sim__play-icone" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+        <span class="sim__play-txt">Iniciar o simulador 3D<small>cerca de 7 MB · melhor no computador</small></span>
+      </button>
+    </div>
+    <p class="sim__nota">
+      <a href="{{ page.simulador | relative_url }}" target="_blank" rel="noopener" data-umami-event="Simulador 3D - tela cheia" data-umami-event-pagina="{{ page.url }}">Abrir em tela cheia{% include icone.html nome="seta" tamanho="16" %}<span class="sr"> (abre em nova aba)</span></a>
+      <span>No celular, gire a tela para ver o painel completo.</span>
+    </p>
+  </div>
+</section>
+{%- endif %}
+
+<section class="numeros numeros--claro" aria-label="Números do projeto">
+  <div class="container">
+    <ul class="numeros__lista">
+      {%- for n in page.numeros %}
+      <li class="numeros__item"><span class="numeros__valor">{{ n.valor }}</span><span class="numeros__rotulo">{{ n.rotulo }}</span></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="secao secao--cinza" aria-labelledby="etapas-titulo">
+  <div class="container">
+    <header class="secao__cabeca">
+      {% include barra.html %}
+      <h2 id="etapas-titulo">{{ page.etapas_titulo | default: "Como funciona" }}</h2>
+    </header>
+    {% include etapas.html etapas=page.etapas rotulo="Segurança:" %}
+  </div>
+</section>
+
+{%- if page.galeria %}
+<section class="secao" aria-labelledby="galeria-titulo">
+  <div class="container">
+    <header class="secao__cabeca">
+      {% include barra.html %}
+      <h2 id="galeria-titulo">Imagens do modelo 3D</h2>
+    </header>
+    <ul class="galeria__lista">
+      {%- for g in page.galeria %}
+      <li class="galeria__item reveal">{% include foto.html nome=g sizes="(min-width: 760px) 50vw, 100vw" %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+{%- endif %}
+
+{% include chamada-final.html titulo=page.cta_titulo texto=page.cta_texto relacionados=page.relacionados %}

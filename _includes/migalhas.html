@@ -3,6 +3,8 @@
     <li><a href="{{ '/' | relative_url }}">Início</a></li>
     {%- if page.layout == "servico" %}
     <li><a href="{{ '/servicos/' | relative_url }}">Serviços</a></li>
+    {%- elsif page.layout == "projeto" %}
+    <li><a href="{{ '/projetos/' | relative_url }}">Projetos</a></li>
     {%- endif %}
     <li><span aria-current="page">{{ page.nome }}</span></li>
   </ol>
