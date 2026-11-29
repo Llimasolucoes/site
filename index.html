@@ -5,6 +5,7 @@ title: "Engenharia e Automação Industrial em Diadema e ABC | L.LIMA"
 description: "Engenharia e automação industrial em Diadema (ABC Paulista) com atendimento em todo o Brasil: projetos, robótica, NR-12, usinagem e bombas."
 ---
 {%- assign empresa = site.data.empresa -%}
+{%- assign destaque = site.pages | where: "layout", "projeto" | sort: "ordem" | first -%}
 {%- comment -%}
 PÁGINA INICIAL. Os textos estão direto neste arquivo, entre as tags HTML.
 Para editar, altere só o texto (não as tags < >). Veja COMO-EDITAR.md.
@@ -14,6 +15,9 @@ Para editar, altere só o texto (não as tags < >). Veja COMO-EDITAR.md.
   {% include hero-fundo.html nome="celula-robotizada-solda-automotiva" %}
   <div class="container hero__grade">
     <div class="hero__texto">
+      {%- if destaque %}
+      <a class="chip-novo" href="{{ destaque.url | relative_url }}" data-umami-event="Início - aviso do projeto 3D" data-umami-event-pagina="/"><b>Novo</b><span>Explore em 3D uma célula robotizada projetada pela L.LIMA</span>{% include icone.html nome="seta" tamanho="16" %}</a>
+      {%- endif %}
       <h1><span class="sobretitulo">Engenharia e automação industrial · Diadema - SP · Atendimento em todo o Brasil</span>Engenharia, automação e fabricação, com quem acompanha você de perto</h1>
       <p class="hero__sub">Projetos mecânicos e elétricos, robótica industrial, gestão de projetos, adequação à NR-12 e fabricação de componentes, com atendimento próximo do primeiro contato à entrega.</p>
       <div class="botoes">
@@ -48,6 +52,29 @@ Para editar, altere só o texto (não as tags < >). Veja COMO-EDITAR.md.
     </ul>
   </div>
 </section>
+
+{%- if destaque %}
+<section class="secao secao--escura destaque-projeto" aria-labelledby="destaque-titulo">
+  <div class="container destaque-projeto__grade">
+    <a class="destaque-projeto__img reveal" href="{{ destaque.url | relative_url }}" tabindex="-1" aria-hidden="true" data-umami-event="Início - imagem do projeto 3D" data-umami-event-pagina="/">
+      {% include foto.html nome=destaque.card_img sizes="(min-width: 960px) 620px, 100vw" %}
+      <span class="destaque-projeto__play"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span>
+      <span class="projeto-card__selo">{% include icone.html nome="simulacao" tamanho="16" %}Simulador 3D interativo</span>
+    </a>
+    <div class="destaque-projeto__texto reveal">
+      {% include barra.html %}
+      <span class="sobretitulo">Projeto em destaque</span>
+      <h2 id="destaque-titulo">{{ destaque.nome }}: veja funcionando em 3D</h2>
+      <p>{{ destaque.resumo_curto }}</p>
+      <ul class="tags">{% for t in destaque.tags %}<li>{{ t }}</li>{% endfor %}</ul>
+      <div class="botoes">
+        <a class="botao botao--primario" href="{{ destaque.url | relative_url }}" data-umami-event="Início - ver projeto 3D" data-umami-event-pagina="/">{% include icone.html nome="simulacao" tamanho="20" %}Ver o projeto em 3D</a>
+        <a class="botao botao--secundario" href="{{ '/projetos/' | relative_url }}">Todos os projetos</a>
+      </div>
+    </div>
+  </div>
+</section>
+{%- endif %}
 
 <section class="secao" aria-labelledby="pilares-titulo">
   <div class="container">
