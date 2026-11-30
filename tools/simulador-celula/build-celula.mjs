@@ -14,9 +14,9 @@ const html = `<!doctype html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,viewport-fit=cover">
 <title>Célula robotizada de solda MIG/MAG · L.LIMA</title>
-<style>html,body{margin:0;background:#eef2f6}</style>
+<style>html,body{margin:0;background:#eef2f6;overflow:hidden;width:100%;height:100%;overscroll-behavior:none}</style>
 </head>
 <body>
 <div id="app"></div>
