@@ -18,6 +18,7 @@ e o site é atualizado em 1 a 2 minutos em https://llimasolucoes.com.br.
 | Página-índice de Serviços | `servicos/index.html` |
 | Sobre | `sobre/index.html` |
 | Contato | `contato/index.html` |
+| Privacidade e termos de uso (LGPD) | `privacidade/index.html` (atualize a data no topo ao mudar) |
 | Projetos e Conteúdos (em construção) | `projetos/index.html` e `conteudos/index.html` |
 | Menu e rodapé | `_includes/cabecalho.html` e `_includes/rodape.html` |
 | Cores, fontes e espaçamentos | `assets/css/site.css` (variáveis no topo) |
@@ -104,9 +105,12 @@ os textos "pelo site". A única forma de mudar o conteúdo é **publicar no repo
 
 Já aplicado no código:
 - Política de segurança de conteúdo (CSP) em todas as páginas (`_layouts/base.html`): o navegador só
-  executa os scripts do próprio site e só carrega fontes do Google Fonts. Se alterar o pequeno script
+  executa os scripts do próprio site e só carrega fontes do próprio site. Se alterar o pequeno script
   inline do `<head>`, atualize o hash `sha256-...` da CSP (o comentário ao lado explica).
-- Nenhum script de terceiros, nenhuma senha ou chave no código, links externos com `rel="noopener"`.
+- Nenhuma senha ou chave no código, links externos com `rel="noopener"`. O único script de terceiros
+  é o do Umami (estatísticas anônimas, sem cookies).
+- Fontes de letra (Lato e Libre Franklin) hospedadas em `assets/fonts/`, sem chamar o Google, para que
+  o endereço IP do visitante não seja enviado a terceiros. Licença livre em `assets/fonts/LICENCA-FONTES-OFL.txt`.
 
 Para garantir que só o dono altere o site (feito por você, nas configurações do GitHub):
 1. Conta GitHub `Llimasolucoes`: senha forte e única e **autenticação em dois fatores** (Settings → Password and authentication).
