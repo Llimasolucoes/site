@@ -82,7 +82,7 @@ faq:
   - pergunta: "Por onde começar a adequação?"
     resposta: "Pela apreciação de riscos. Ela mostra quais perigos existem em cada máquina, quais medidas são necessárias e em que ordem de prioridade. Com ela em mãos, você planeja o investimento e o cronograma da adequação."
   - pergunta: "Vocês emitem laudo e ART?"
-    resposta: "Sim. Emitimos laudo técnico e ART, com responsável técnico registrado no CREA-SP (Leonardo Correia de Lima, CREA-SP 5071018151)."
+    resposta: "Sim. O laudo técnico e a ART são emitidos pelo engenheiro responsável, registrado no CREA-SP (Leonardo Correia de Lima, CREA-SP 5071018151)."
   - pergunta: "É preciso parar a produção?"
     resposta: "Algumas etapas exigem a máquina parada, como a instalação das proteções e a integração elétrica. Planejamos essas intervenções com você para aproveitar paradas programadas e reduzir o impacto na produção. Boa parte da apreciação de riscos pode ser feita com a máquina em operação."
   - pergunta: "A adequação vale para células robotizadas?"

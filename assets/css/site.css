@@ -2,6 +2,12 @@
    L.LIMA Projetos e Soluções Industriais: folha de estilo única (mobile first)
    ========================================================================== */
 
+/* Fontes hospedadas no próprio site (sem chamar o Google). Licença SIL OFL em assets/fonts/LICENCA-FONTES-OFL.txt */
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/lato-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Lato"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/lato-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 600; font-display: swap; src: url("../fonts/libre-franklin-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Libre Franklin"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/libre-franklin-latin-700-normal.woff2") format("woff2"); }
+
 :root {
   --azul: #0A3A7A;
   --azul-escuro: #072B5B;
@@ -901,3 +907,64 @@ main:focus { outline: none; }
 [data-tema="escuro"] .menu__lista a[aria-current="page"], [data-tema="escuro"] .menu__lista a.ativo { color: var(--branco); }
 .sim:fullscreen, .sim.sim--cheia:fullscreen { aspect-ratio: auto; width: 100vw; height: 100vh; border-radius: 0; background: #eef2f6; }
 .sim:fullscreen .sim__poster { display: none; }
+
+/* ==========================================================================
+   Visual mais limpo da página inicial (menos bordas, menos texto, mais respiro)
+   ========================================================================== */
+.hero__grade-tec { display: none; }
+.secao { padding: clamp(64px, 10vw, 120px) 0; }
+.secao__cabeca--linha { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; max-width: none; }
+.secao__cabeca--linha h2 { margin-bottom: 0; }
+.link-seta { display: inline-flex; align-items: center; gap: 6px; font: 700 1rem var(--fonte-titulo); color: var(--azul); text-decoration: none; }
+.link-seta:hover { color: var(--vermelho); }
+.link-seta .icone { transition: transform .2s; }
+.link-seta:hover .icone { transform: translateX(3px); }
+.numeros__item::before { display: none; }
+.numeros__valor { font-size: 1.35rem; }
+
+/* lista de serviços enxuta */
+.servicos-lista { list-style: none; display: grid; gap: 0 40px; border-top: 1px solid var(--linha); }
+@media (min-width: 860px) { .servicos-lista { grid-template-columns: 1fr 1fr; } }
+.servicos-lista li { border-bottom: 1px solid var(--linha); }
+.servicos-lista a { display: flex; align-items: center; gap: 18px; padding: 22px 4px; text-decoration: none; color: var(--texto); }
+.servicos-lista__ic { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; flex-shrink: 0; border-radius: 50%; background: var(--cor); color: var(--cor-icone); }
+.servicos-lista__tx { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+.servicos-lista__tx strong { font: 700 1.1rem var(--fonte-titulo); color: var(--azul); }
+.servicos-lista__tx span { color: var(--cinza-texto); font-size: .97rem; line-height: 1.45; }
+.servicos-lista__seta { color: var(--cinza); transition: transform .2s, color .2s; }
+.servicos-lista a:hover strong { color: var(--vermelho); }
+.servicos-lista a:hover .servicos-lista__seta { color: var(--vermelho); transform: translateX(4px); }
+
+/* etapas sem caixas */
+.etapas--simples .etapa { background: none; border: 0; padding: 0 0 0 0; }
+.etapas--simples .etapa__num { font-size: 1.5rem; margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--linha); }
+.etapas--simples .etapa p { margin: 0; }
+@media (min-width: 1100px) { .etapas--simples.etapas { gap: 32px; } .etapas--simples .etapa { border-top: 0; } }
+
+/* por que + fundador */
+.porque { display: grid; gap: 48px; align-items: start; }
+@media (min-width: 960px) { .porque { grid-template-columns: 1.3fr 1fr; gap: 72px; } }
+.porque__lista { list-style: none; display: grid; gap: 26px; margin-top: 12px; }
+@media (min-width: 640px) { .porque__lista { grid-template-columns: 1fr 1fr; } }
+.porque__lista li { display: flex; gap: 14px; align-items: flex-start; }
+.porque__lista .icone { color: var(--azul); flex-shrink: 0; margin-top: 2px; }
+.porque__lista strong { display: block; font: 700 1.05rem var(--fonte-titulo); color: var(--azul); margin-bottom: 2px; }
+.porque__lista span { color: var(--cinza-texto); font-size: .97rem; line-height: 1.5; }
+.fundador { background: var(--fundo); border-radius: var(--raio); padding: 32px; border-left: 4px solid var(--vermelho); }
+.fundador__ic { display: inline-flex; width: 52px; height: 52px; align-items: center; justify-content: center; border-radius: 50%; background: var(--azul-fundo); color: var(--branco); margin-bottom: 14px; }
+.fundador__nome { font: 700 1.2rem var(--fonte-titulo); color: var(--azul); margin: 0; }
+.fundador__cargo { color: var(--cinza-texto); font-size: .92rem; margin: 2px 0 14px; }
+.fundador p { color: var(--texto); }
+.fundador__local { display: flex; align-items: center; gap: 6px; color: var(--cinza-texto) !important; font-size: .93rem; }
+.fundador__local .icone { color: var(--vermelho); }
+[data-tema="escuro"] .fundador { background: var(--sup); }
+
+/* ---------- Privacidade e termos ---------- */
+.texto-legal { max-width: 780px; }
+.texto-legal h2 { margin-top: 40px; font-size: clamp(1.3rem, 2.2vw, 1.55rem); }
+.texto-legal h2:first-of-type { margin-top: 0; }
+.texto-legal ul { padding-left: 22px; margin: 0 0 1em; }
+.texto-legal li { margin-bottom: 8px; }
+.texto-legal__data { color: var(--cinza-texto); font-size: .95rem; }
+.rodape__base a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+[data-tema="escuro"] .etapas--simples .etapa { background: none; border: 0; }

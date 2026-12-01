@@ -1,0 +1,52 @@
+---
+layout: pagina
+nome: Privacidade e termos de uso
+h1: Privacidade e termos de uso
+subtitulo: "Como este site trata informações e as regras de uso do conteúdo. Em resumo: o site não usa cookies, não tem formulários e não coleta dados pessoais."
+title: "Privacidade e Termos de Uso | L.LIMA Projetos e Soluções Industriais"
+description: "Política de privacidade (LGPD) e termos de uso do site da L.LIMA: sem cookies, sem formulários, estatísticas anônimas de visitas."
+---
+{%- assign empresa = site.data.empresa -%}
+<section class="secao">
+  <div class="container texto-legal">
+    <p class="texto-legal__data">Atualizado em dezembro de 2026.</p>
+
+    <h2>1. Quem é o responsável</h2>
+    <p>Este site pertence à {{ empresa.nome }}, CNPJ {{ empresa.cnpj }}, {{ empresa.endereco.rua }}, {{ empresa.endereco.bairro }}, {{ empresa.endereco.cidade }} - {{ empresa.endereco.uf }}, CEP {{ empresa.endereco.cep }}. Para qualquer assunto sobre privacidade e dados pessoais, fale com {{ empresa.responsavel.nome }} pelo e-mail <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>.</p>
+
+    <h2>2. O que o site coleta</h2>
+    <ul>
+      <li><strong>Nenhum formulário e nenhum cookie.</strong> O site não pede seu nome, e-mail ou telefone e não grava cookies no seu navegador.</li>
+      <li><strong>Estatísticas anônimas de visitas.</strong> Usamos o Umami, um serviço de medição sem cookies, para saber quantas pessoas visitam o site, quais páginas são vistas e quais botões são clicados. Os dados são agregados e não identificam você.</li>
+      <li><strong>Preferência de tema.</strong> Se você escolher o tema claro ou escuro, essa escolha fica guardada apenas no seu próprio navegador e não é enviada para nós.</li>
+      <li><strong>Hospedagem.</strong> O site é hospedado pelo GitHub Pages. Como em qualquer site, o servidor de hospedagem pode registrar dados técnicos de acesso (como o endereço IP) para segurança e funcionamento, conforme a política de privacidade do GitHub.</li>
+    </ul>
+    <p>A hospedagem e as estatísticas usam servidores fora do Brasil. Essas transferências seguem o que a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018) permite.</p>
+
+    <h2>3. Quando você entra em contato</h2>
+    <p>Se você nos chamar pelo WhatsApp ou por e-mail, receberemos os dados que você mesmo enviar, como nome, empresa, telefone, desenhos e informações do seu projeto. Usamos esses dados somente para responder, preparar a proposta e executar o serviço contratado.</p>
+    <ul>
+      <li>Não vendemos seus dados e não os usamos para marketing de terceiros.</li>
+      <li>Só compartilhamos o necessário para executar o serviço contratado ou cumprir uma obrigação legal.</li>
+      <li>Guardamos os dados pelo tempo necessário ao atendimento, ao contrato e às obrigações legais e fiscais.</li>
+      <li>Desenhos e informações técnicas que você enviar são tratados como confidenciais.</li>
+      <li>O WhatsApp é um serviço da Meta e segue também a política de privacidade dela.</li>
+    </ul>
+
+    <h2>4. Seus direitos</h2>
+    <p>Pela LGPD, você pode pedir a qualquer momento a confirmação de que tratamos seus dados, o acesso a eles, a correção, a exclusão ou outras informações sobre o tratamento. Basta escrever para <a href="mailto:{{ empresa.email }}">{{ empresa.email }}</a>. Você também pode falar com a Autoridade Nacional de Proteção de Dados (ANPD).</p>
+
+    <h2>5. Termos de uso do conteúdo</h2>
+    <ul>
+      <li><strong>Conteúdo informativo.</strong> Os textos deste site são informações gerais e não substituem uma avaliação técnica do seu caso. O escopo, o prazo e o preço de cada serviço são definidos na proposta comercial. A responsabilidade técnica é registrada por ART emitida pelo engenheiro responsável.</li>
+      <li><strong>Fotos ilustrativas.</strong> As fotos de máquinas, robôs e indústria vêm de banco de imagens (Unsplash, com licença de uso comercial) e são ilustrativas: não retratam trabalhos da L.LIMA.</li>
+      <li><strong>Projetos e simulador 3D.</strong> As imagens e o simulador da seção Projetos foram feitos a partir de modelos 3D de projetos da L.LIMA. O simulador é uma representação didática: movimentos, trajetórias e tempos são simplificados.</li>
+      <li><strong>Propriedade intelectual.</strong> Os textos, a marca, os modelos 3D e o simulador são da L.LIMA. Não é permitido copiar ou reproduzir esse material sem autorização por escrito. As fontes de letra usam a licença livre SIL Open Font License.</li>
+      <li><strong>Marcas de terceiros.</strong> Nomes de fabricantes de robôs citados no site servem apenas para indicar experiência técnica e pertencem aos seus donos. Não indicam parceria nem representação.</li>
+      <li><strong>Links externos.</strong> Links para WhatsApp e outros sites levam a serviços de terceiros, com regras próprias.</li>
+    </ul>
+
+    <h2>6. Mudanças nesta página</h2>
+    <p>Podemos atualizar esta página quando o site mudar. A data no topo mostra a versão mais recente.</p>
+  </div>
+</section>
