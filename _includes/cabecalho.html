@@ -34,7 +34,7 @@
           </ul>
         </li>
         <li><a href="{{ '/projetos/' | relative_url }}"{% if url == '/projetos/' %} aria-current="page"{% endif %}>Projetos</a></li>
-        <li><a href="{{ '/conteudos/' | relative_url }}"{% if url == '/conteudos/' %} aria-current="page"{% endif %}>Conteúdos</a></li>
+        <li><a href="{{ '/conteudos/' | relative_url }}"{% if url == '/conteudos/' %} aria-current="page"{% elsif page.layout == 'artigo' %} aria-current="true"{% endif %}>Conteúdos</a></li>
         <li><a href="{{ '/sobre/' | relative_url }}"{% if url == '/sobre/' %} aria-current="page"{% endif %}>Sobre</a></li>
         <li><a href="{{ '/contato/' | relative_url }}"{% if url == '/contato/' %} aria-current="page"{% endif %}>Contato</a></li>
       </ul>

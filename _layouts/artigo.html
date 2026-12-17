@@ -1,0 +1,28 @@
+---
+layout: base
+---
+{%- comment -%}
+Artigo da seção Conteúdos. O texto fica no próprio arquivo do artigo (conteudos/<nome>/index.html);
+o cabeçalho (front matter) define título, categoria, resumo, data, tempo de leitura e foto do topo.
+{%- endcomment -%}
+{%- assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
+{%- assign mes = page.data | date: "%-m" | minus: 1 -%}
+<section class="hero hero--foto hero--artigo">
+  {% include hero-fundo.html nome=page.imagem %}
+  <div class="container">
+    <div class="hero__texto hero__texto--largo">
+      {% include migalhas.html %}
+      <span class="sobretitulo">{{ page.categoria }}</span>
+      <h1>{{ page.h1 }}</h1>
+      <p class="hero__sub">{{ page.resumo }}</p>
+      <p class="artigo-meta"><span>Por <strong>{{ page.autor }}</strong>, {{ page.autor_cargo }}</span><span><time datetime="{{ page.data | date: '%Y-%m-%d' }}">{{ page.data | date: "%-d" }} de {{ meses[mes] }} de {{ page.data | date: "%Y" }}</time></span><span>Leitura de {{ page.leitura }} minutos</span></p>
+    </div>
+  </div>
+</section>
+<section class="secao">
+  <div class="container">
+    <article class="artigo">
+{{ content }}
+    </article>
+  </div>
+</section>

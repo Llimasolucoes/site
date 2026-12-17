@@ -19,7 +19,8 @@ e o site é atualizado em 1 a 2 minutos em https://llimasolucoes.com.br.
 | Sobre | `sobre/index.html` |
 | Contato | `contato/index.html` |
 | Privacidade e termos de uso (LGPD) | `privacidade/index.html` (atualize a data no topo ao mudar) |
-| Projetos e Conteúdos (em construção) | `projetos/index.html` e `conteudos/index.html` |
+| Projetos | `projetos/index.html` e uma pasta por projeto em `projetos/` |
+| Conteúdos (artigos) | uma pasta por artigo em `conteudos/` (veja "Publicar um artigo" abaixo) |
 | Menu e rodapé | `_includes/cabecalho.html` e `_includes/rodape.html` |
 | Cores, fontes e espaçamentos | `assets/css/site.css` (variáveis no topo) |
 
@@ -86,6 +87,17 @@ O contador só é incluído no site publicado, não nos testes locais.
 
 ### Incluir o LinkedIn
 Preencha `linkedin:` em `_data/empresa.yml` com o endereço da página da empresa.
+
+## Publicar um artigo em Conteúdos
+1. Copie a pasta de um artigo existente (ex.: `conteudos/automacao-industrial-pequenas-e-medias-empresas/`)
+   e dê a ela um nome curto, sem acentos, com hífens. Esse nome vira o endereço do artigo.
+2. No topo do `index.html` (entre as linhas `---`), troque título (`h1`), `nome` (aparece no "Você está em"),
+   `categoria`, `resumo`, `data` (AAAA-MM-DD), `leitura` (minutos), `imagem` (uma chave de `_data/fotos.yml`),
+   `title` e `description` (Google).
+3. Abaixo das linhas `---`, escreva o texto em HTML. Os estilos de gráficos, números e fotos do artigo
+   estão em `assets/css/conteudos.css`.
+4. A página Conteúdos lista o artigo sozinha (do mais novo para o mais antigo), e ele entra no `sitemap.xml`.
+5. Depois de publicado, peça a indexação no Google Search Console (Inspeção de URL → Solicitar indexação).
 
 ## Testar no computador (opcional)
 ```
