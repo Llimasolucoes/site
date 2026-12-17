@@ -1,27 +1,37 @@
 {%- assign empresa = site.data.empresa -%}
 {%- assign url_pagina = page.url | absolute_url -%}
 {%- assign imagem_og = '/assets/img/llima-og.png' | absolute_url -%}
+{%- if page.layout == "artigo" and page.imagem -%}
+{%- capture imagem_og %}{{ '/assets/img/fotos/' | append: page.imagem | append: '-1600.webp' | absolute_url }}{% endcapture -%}
+{%- assign imagem_alt = site.data.fotos[page.imagem].alt -%}
+{%- endif -%}
 <title>{{ page.title | default: site.title }}</title>
 <meta name="description" content="{{ page.description | strip | escape }}">
 <link rel="canonical" href="{{ url_pagina }}">
 {%- if page.robots %}
 <meta name="robots" content="{{ page.robots }}">
 {%- endif %}
-<meta property="og:type" content="website">
+<meta property="og:type" content="{% if page.layout == "artigo" %}article{% else %}website{% endif %}">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="{{ empresa.nome }}">
 <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
 <meta property="og:description" content="{{ page.description | strip | escape }}">
 <meta property="og:url" content="{{ url_pagina }}">
 <meta property="og:image" content="{{ imagem_og }}">
+{%- if imagem_alt %}
+<meta property="og:image:width" content="1600">
+<meta property="og:image:height" content="1067">
+<meta property="og:image:alt" content="{{ imagem_alt | escape }}">
+{%- else %}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Logo da {{ empresa.nome }}">
+{%- endif %}
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ page.title | default: site.title | escape }}">
 <meta name="twitter:description" content="{{ page.description | strip | escape }}">
 <meta name="twitter:image" content="{{ imagem_og }}">
-<meta name="twitter:image:alt" content="Logo da {{ empresa.nome }}">
+<meta name="twitter:image:alt" content="{% if imagem_alt %}{{ imagem_alt | escape }}{% else %}Logo da {{ empresa.nome }}{% endif %}">
 {%- assign servicos = site.pages | where: "layout", "servico" | sort: "ordem" %}
 <script type="application/ld+json">
 {
@@ -116,10 +126,30 @@
         {%- elsif page.layout == "projeto" %}
         { "@type": "ListItem", "position": 2, "name": "Projetos", "item": "{{ '/projetos/' | absolute_url }}" },
         { "@type": "ListItem", "position": 3, "name": {{ page.nome | jsonify }}, "item": "{{ url_pagina }}" }
+        {%- elsif page.layout == "artigo" %}
+        { "@type": "ListItem", "position": 2, "name": "Conteúdos", "item": "{{ '/conteudos/' | absolute_url }}" },
+        { "@type": "ListItem", "position": 3, "name": {{ page.nome | jsonify }}, "item": "{{ url_pagina }}" }
         {%- else %}
         { "@type": "ListItem", "position": 2, "name": {{ page.nome | jsonify }}, "item": "{{ url_pagina }}" }
         {%- endif %}
       ]
+    }
+    {%- endif %}
+    {%- if page.layout == "artigo" %},
+    {
+      "@type": "BlogPosting",
+      "headline": {{ page.h1 | jsonify }},
+      "description": {{ page.description | strip | jsonify }},
+      "image": [ "{{ imagem_og }}" ],
+      "datePublished": "{{ page.data | date: '%Y-%m-%d' }}",
+      "dateModified": "{{ page.atualizado | default: page.data | date: '%Y-%m-%d' }}",
+      "inLanguage": "pt-BR",
+      "mainEntityOfPage": "{{ url_pagina }}",
+      "author": { "@type": "Person", "name": {{ page.autor | jsonify }}, "jobTitle": {{ page.autor_cargo | capitalize | jsonify }} },
+      "publisher": { "@id": "{{ '/#empresa' | absolute_url }}" }
+      {%- if page.palavras_chave %},
+      "keywords": {{ page.palavras_chave | jsonify }}
+      {%- endif %}
     }
     {%- endif %}
     {%- if page.faq %},

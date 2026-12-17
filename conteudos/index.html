@@ -2,23 +2,46 @@
 layout: base
 nome: Conteúdos
 title: "Conteúdos Técnicos | L.LIMA Projetos e Soluções Industriais"
-description: "Em breve, artigos técnicos sobre automação, NR-12 e fabricação, escritos pela equipe da L.LIMA."
-robots: "noindex, follow"
-sitemap: false
+description: "Artigos técnicos sobre automação, robótica, NR-12 e fabricação, escritos por quem projeta e entrega na indústria."
 ---
 {%- comment -%}
-EM CONSTRUÇÃO. Quando publicar os primeiros artigos, remova as linhas "robots" e "sitemap" acima.
+CONTEÚDOS: cada artigo é uma pasta em /conteudos/ com um index.html (layout: artigo).
+A lista abaixo é montada sozinha a partir do cabeçalho de cada artigo, do mais novo para o mais antigo.
 {%- endcomment -%}
-<section class="aviso hero hero--foto">
+{%- assign meses = "janeiro,fevereiro,março,abril,maio,junho,julho,agosto,setembro,outubro,novembro,dezembro" | split: "," -%}
+{%- assign artigos = site.pages | where: "layout", "artigo" | sort: "data" | reverse -%}
+<section class="hero hero--foto hero--interno">
   {% include hero-fundo.html nome="projeto-mecanico-cad" %}
   <div class="container">
-    {% include migalhas.html %}
-    <span class="aviso__selo">{% include icone.html nome="relogio" tamanho="16" %}Em construção</span>
-    <h1>Conteúdos</h1>
-    <p>Em breve, artigos técnicos sobre automação, NR-12 e fabricação.</p>
-    <div class="botoes botoes--centro">
-      <a class="botao botao--primario" href="{{ '/contato/' | relative_url }}">Fale com a gente</a>
-      <a class="botao botao--secundario" href="{{ '/servicos/' | relative_url }}">Conheça os serviços</a>
+    <div class="hero__texto hero__texto--largo">
+      {% include migalhas.html %}
+      <h1>Conteúdos</h1>
+      <p class="hero__sub">{{ page.description }}</p>
     </div>
   </div>
 </section>
+
+<section class="secao" aria-labelledby="lista-artigos">
+  <div class="container">
+    <header class="secao__cabeca">
+      {% include barra.html %}
+      <h2 id="lista-artigos">Artigos</h2>
+    </header>
+    <ul class="grade grade--3 artigos-lista">
+      {%- for a in artigos %}
+      {%- assign mes = a.data | date: "%-m" | minus: 1 %}
+      <li class="card card--foto reveal">
+        <a class="card__imagem" href="{{ a.url | relative_url }}" tabindex="-1" aria-hidden="true">{% include foto.html nome=a.imagem sizes="(min-width: 1000px) 380px, (min-width: 640px) 50vw, 100vw" %}</a>
+        <div class="card__corpo">
+          <span class="sobretitulo">{{ a.categoria }}</span>
+          <h3 class="card__titulo"><a href="{{ a.url | relative_url }}" data-umami-event="Conteúdos - abrir artigo" data-umami-event-artigo="{{ a.nome }}">{{ a.h1 }}</a></h3>
+          <p>{{ a.resumo }}</p>
+          <p class="artigos-lista__meta"><time datetime="{{ a.data | date: '%Y-%m-%d' }}">{{ a.data | date: "%-d" }} de {{ meses[mes] }} de {{ a.data | date: "%Y" }}</time> · Leitura de {{ a.leitura }} minutos</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include chamada-final.html %}

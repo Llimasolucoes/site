@@ -15,6 +15,9 @@
 <link rel="preload" href="{{ '/assets/fonts/lato-latin-400-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ '/assets/fonts/libre-franklin-latin-700-normal.woff2' | relative_url }}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+{%- if page.layout == "artigo" or page.url == "/conteudos/" %}
+<link rel="stylesheet" href="{{ '/assets/css/conteudos.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M' }}">
+{%- endif %}
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
